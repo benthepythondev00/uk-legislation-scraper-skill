@@ -1,0 +1,24 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "UK Legislation Scraper Agent Skill (SKILL.md + skills.sh)",
+  "description": "Portable SKILL.md and standard-library Python CLI for searching UK statutory instruments on legislation.gov.uk through the UK Legislation Scraper Apify Actor, returning 9 flat fields per record with identifier, title, summary, publication and update timestamps, legislation type and canonical link. The Actor reads the uksi and wsi feed only and returns at most 20 rows per run.",
+  "codeRepository": "https://github.com/benthepythondev00/uk-legislation-scraper-skill",
+  "programmingLanguage": "Python",
+  "license": "https://opensource.org/licenses/MIT",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "author": {
+    "@type": "Person",
+    "name": "Ben",
+    "alternateName": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "isBasedOn": {
+    "@type": "SoftwareApplication",
+    "name": "UK Legislation Scraper - Acts and Instruments",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Cloud",
+    "url": "https://apify.com/benthepythondev/uk-legislation-scraper"
+  }
+}

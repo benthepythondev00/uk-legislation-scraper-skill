@@ -1,0 +1,43 @@
+# UK Legislation Scraper Agent Skill
+
+> Portable SKILL.md skill and Python CLI for searching UK statutory instruments on legislation.gov.uk through the UK Legislation Scraper Apify Actor, returning 9 flat fields per record with identifier, title, summary, publication and update timestamps, legislation type and canonical link.
+
+## Install
+
+- Command: `npx skills add benthepythondev00/uk-legislation-scraper-skill --skill uk-legislation-scraper -y`
+- Skill file: https://raw.githubusercontent.com/benthepythondev00/uk-legislation-scraper-skill/main/skills/uk-legislation-scraper/SKILL.md
+- Live Actor: https://apify.com/benthepythondev/uk-legislation-scraper
+- MCP endpoint: https://mcp.apify.com/?tools=benthepythondev/uk-legislation-scraper
+
+## What it does
+
+- Inputs: `query` (string, default `environment`, words searched in legislation titles and sent as the feed `title` parameter) and `maxResults` (integer 1-1000, default 3, applied as `rows[:maxResults]`).
+- Upstream request is a GET to `https://www.legislation.gov.uk/uksi/data.csv?title=<query>`, which covers UK statutory instruments (`uksi/...`) and Welsh statutory instruments (`wsi/...`). Primary Acts live on `/ukpga/data.csv` and are NOT read by the Actor.
+- Returns 9 keys: `identifier`, `title`, `summary`, `published_at`, `updated_at`, `legislation_type`, `legislation_url`, `source` and `scraped_at`.
+- The feed returns at most 20 rows per page and supports `page=1`, `page=2`, `page=3`; the Actor sends no `page` parameter, so every run saves at most 20 rows even when `maxResults` is higher.
+- Title matching is word-based and case-insensitive, not a strict phrase search. `summary` is returned but not searched. A nonsense query returns HTTP 200 with 0 rows and the Actor run fails with exit code 91 and an empty dataset.
+- Live default run `fEqdOCpoo95O56YJT` (dataset `j7wlnPXMpSm5M1e0w`, input `{"query":"environment","maxResults":3}`) returned 3 rows in 4.2 seconds, charging one start event and 3 result events. Row 3 (`uksi/2025/997`) has `summary: null` and `legislation_url` ending `/made`.
+- Live sample run `JA96X51jdBbbjXyWD` (dataset `vTE8TKd2C5Ga7KKFR`, input `{"query":"data protection","maxResults":20}`) returned 20 rows in 3.2 seconds, charging one start event and 20 result events. All 20 are `UnitedKingdomStatutoryInstrument`, all have a summary and a `/data.htm` link, and published dates span 2019 to 2026. This is the committed sample output.
+- Live zero-row run `zt3RfQPlVquvUbEzu` (dataset `aq0Kaw6b7SlblJAAK`, input `{"query":"zzzznotexist","maxResults":3}`) ended `FAILED` exit 91 with 0 rows, charging one start event and 0 result events (`$0.00005` on Free).
+- Live default-query run `BUCRjJtdCipy9Kv2X` (dataset `A0xwCFplIJx9PsNdW`, input `{"maxResults":3}`) stored `{"maxResults":3,"query":"environment"}` and returned the same 3 environment rows.
+- CloudFront can return HTTP 202 with `x-amzn-waf-action: challenge` to plain clients; the Actor retries with curl TLS and up to five rotating Apify Proxy routes. Live runs took 2.8 to 4.2 seconds on 2026-12-29; one run on 2026-12-22 took 61.5 seconds.
+- Live build `1.0.6` (`yEvzDQH6G8vB5NDTM`) of Actor `HcJWiZrkcnlFMdnb2`, 512-1024 MB declared memory, `LIMITED_PERMISSIONS` with datasets write only.
+- Bundled CLI: `skills/uk-legislation-scraper/scripts/query_uk_legislation.py` (standard library only, `APIFY_TOKEN` from the environment, `--dry-run`, worst-case charge cap with a `$0.001` buffer, `memory=512` to keep one start event).
+- Local filters in the bundled CLI: `--legislation-type`, `--contains`, `--published-after`, `--published-before`, `--has-summary`, `--dedupe-by-id`, `--sort source|published-desc|published-asc|updated-desc|updated-asc|title`, `--top`, `--output`; they run after the paid call and do not lower its charge.
+- Pricing checked live 2026-12-29, effective 2026-07-18T23:05:19.000Z: pay per event, `$0.002` per saved row and `$0.00005` per Actor Start event on Free, `$0.0018` and `$0.000045` Bronze, `$0.0017` and `$0.0000425` Silver, `$0.0016` and `$0.00004` Gold; the Store markdown shows `from $1.60 / 1,000 results`. The owner pricing record also declares Platinum (`$0.0015` per row, `$0.0000375` start) and Diamond (`$0.0014` per row, `$0.000035` start). A 3-row run costs `$0.00605` on Free; a 20-row run costs `$0.04005`; `maxResults: 1000` still returns at most 20 rows for `$0.04005`; a failed zero-row run costs `$0.00005`.
+- legislation.gov.uk data help: https://www.legislation.gov.uk/help/data . Open Government Licence v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ . The Actor and this skill are independent and not affiliated with The National Archives or legislation.gov.uk; verify provisions on the linked page and preserve attribution.
+
+## Reference
+
+- Actor inputs: https://raw.githubusercontent.com/benthepythondev00/uk-legislation-scraper-skill/main/skills/uk-legislation-scraper/references/actor-inputs.md
+- Output fields: https://raw.githubusercontent.com/benthepythondev00/uk-legislation-scraper-skill/main/skills/uk-legislation-scraper/references/output-fields.md
+- legislation.gov.uk feed notes: https://raw.githubusercontent.com/benthepythondev00/uk-legislation-scraper-skill/main/skills/uk-legislation-scraper/references/legislation-gov-uk-feed.md
+- Example input: https://raw.githubusercontent.com/benthepythondev00/uk-legislation-scraper-skill/main/skills/uk-legislation-scraper/examples/input-sample.json
+- Sample output: https://raw.githubusercontent.com/benthepythondev00/uk-legislation-scraper-skill/main/skills/uk-legislation-scraper/examples/real-sample-output.json
+- Structured data (JSON-LD): https://raw.githubusercontent.com/benthepythondev00/uk-legislation-scraper-skill/main/schema.jsonld
+- Repository: https://github.com/benthepythondev00/uk-legislation-scraper-skill
+
+## Attribution
+
+Built by Ben (benthepythondev on Apify): https://apify.com/benthepythondev
+Legislation data from legislation.gov.uk: https://www.legislation.gov.uk/

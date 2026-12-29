@@ -1,0 +1,92 @@
+{
+  "actor": "benthepythondev/uk-legislation-scraper",
+  "actor_id": "HcJWiZrkcnlFMdnb2",
+  "name": "uk-legislation-scraper",
+  "title": "UK Legislation Scraper - Acts and Instruments",
+  "description": "Search UK legislation and export titles, identifiers, publication and update dates, summaries and canonical links.",
+  "categories": [
+    "BUSINESS",
+    "AUTOMATION",
+    "OTHER"
+  ],
+  "is_public": true,
+  "is_deprecated": false,
+  "is_listed": true,
+  "store_url": "https://apify.com/benthepythondev/uk-legislation-scraper",
+  "markdown_url": "https://apify.com/benthepythondev/uk-legislation-scraper.md",
+  "mcp_url": "https://mcp.apify.com/?tools=benthepythondev/uk-legislation-scraper",
+  "pricing_model": "PAY_PER_EVENT",
+  "pricing_effective_since": "2026-07-18T23:05:19.000Z",
+  "pricing_events": [
+    {
+      "event": "apify-actor-start",
+      "price_usd": 5e-05,
+      "tier_prices_usd": {
+        "FREE": 5e-05,
+        "BRONZE": 4.5e-05,
+        "SILVER": 4.25e-05,
+        "GOLD": 4e-05
+      },
+      "title": "Actor Start"
+    },
+    {
+      "event": "apify-default-dataset-item",
+      "price_usd": 0.002,
+      "tier_prices_usd": {
+        "FREE": 0.002,
+        "BRONZE": 0.0018,
+        "SILVER": 0.0017,
+        "GOLD": 0.0016
+      },
+      "title": "result"
+    }
+  ],
+  "default_run_options": {
+    "build": "latest",
+    "memory_mbytes": 512,
+    "timeout_secs": 300
+  },
+  "latest_build": {
+    "build_id": "yEvzDQH6G8vB5NDTM",
+    "build_number": "1.0.6",
+    "finished_at": "2026-08-09T19:54:01.292Z",
+    "min_memory_mbytes": 512,
+    "max_memory_mbytes": 1024,
+    "max_run_duration_secs": null
+  },
+  "input_keys": [
+    "maxResults",
+    "query"
+  ],
+  "input_query": {
+    "type": "string",
+    "default": "environment",
+    "prefill": "environment"
+  },
+  "input_max_results": {
+    "type": "integer",
+    "default": 3,
+    "prefill": 3,
+    "minimum": 1,
+    "maximum": 1000
+  },
+  "actor_permission_level": "LIMITED_PERMISSIONS",
+  "stats": {
+    "total_runs": 139,
+    "total_users": 2,
+    "users_30_days": 1,
+    "users_7_days": 1,
+    "last_run_started_at": "2026-12-29T21:08:41.573Z",
+    "public_runs_30_days": {
+      "ABORTED": 0,
+      "FAILED": 0,
+      "SUCCEEDED": 29,
+      "TIMED-OUT": 0,
+      "TOTAL": 29
+    },
+    "review_count": 0,
+    "review_rating": 0,
+    "bookmark_count": 0
+  },
+  "generated_from": "https://api.apify.com/v2/acts/benthepythondev~uk-legislation-scraper"
+}
